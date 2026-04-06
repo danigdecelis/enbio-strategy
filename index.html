@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enbio - Custom Growth Strategy | LeadLinker</title>
+  <meta name="description" content="A custom audit and growth strategy built specifically for Enbio by LeadLinker.">
+  <meta property="og:title" content="Enbio - Custom Growth Strategy">
+  <meta property="og:description" content="A custom audit and growth strategy built specifically for Enbio by LeadLinker.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://leadlinker.io/assets/logo-dark-BUuyMKOS.png">
+  <meta property="og:url" content="https://danigdecelis.github.io/enbio-strategy/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Enbio - Custom Growth Strategy">
+  <meta name="twitter:description" content="A custom audit and growth strategy built specifically for Enbio by LeadLinker.">
+  <meta name="twitter:image" content="https://leadlinker.io/assets/logo-dark-BUuyMKOS.png">
+  <link rel="icon" type="image/png" href="https://storage.googleapis.com/gpt-engineer-file-uploads/ENnY1cQr8yb82cqirDaLRejSItf1/uploads/1759866240739-LeadLinker%20Logo%20Favicon%20.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #3B3EF7;
+      --blue-dark: #2E30D4;
+      --blue-light: rgba(59,62,247,0.06);
+      --orange: #F67055;
+      --orange-hover: #e55a3f;
+      --cyan: #33CCFF;
+      --dark: #191D34;
+      --body-text: #626784;
+      --muted: #8E92AB;
+      --light-bg: #F5F6FA;
+      --card-border: rgba(59,62,247,0.1);
+      --white: #fff;
+      --black: #000;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--body-text); background: var(--white); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.06); height: 68px; display: flex; align-items: center; }
+    .nav-inner { max-width: 800px; margin: 0 auto; padding: 0 32px; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 56px; width: auto; }
+    .nav-cta { font-size: 14px; font-weight: 600; color: var(--white); background: var(--orange); padding: 11px 22px; border-radius: 8px; border: none; cursor: pointer; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--orange-hover); }
+
+    /* CARD WRAPPER */
+    .card { padding: 80px 32px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .card-inner { max-width: 800px; margin: 0 auto; }
+    .card.bg-white { background: var(--white); }
+    .card.bg-light { background: var(--light-bg); }
+    .card.bg-dark { background: var(--dark); }
+    .card.bg-blue { background: var(--blue); }
+    .card.bg-black { background: var(--black); }
+
+    /* TYPOGRAPHY */
+    h1 { font-size: clamp(32px,5vw,52px); font-weight: 800; color: var(--dark); line-height: 1.1; letter-spacing: -1px; }
+    h2 { font-size: clamp(28px,4vw,40px); font-weight: 800; color: var(--dark); line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 16px; }
+    h3 { font-size: 20px; font-weight: 700; color: var(--dark); }
+    .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .section-label.on-dark { color: var(--cyan); }
+    .section-label.on-blue { color: rgba(255,255,255,0.6); }
+
+    /* HERO ALERT */
+    .hero-alert { background: var(--orange); color: var(--white); font-size: 18px; font-weight: 700; padding: 18px 40px; border-radius: 8px; border: none; text-align: center; margin-bottom: 40px; }
+
+    /* VIDEO PLACEHOLDER */
+    .video-placeholder { background: var(--dark); border-radius: 12px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 15px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.06); }
+
+    /* TOC GRID */
+    .toc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 40px; }
+    .toc-item { background: var(--light-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .toc-num { font-size: 13px; font-weight: 800; color: var(--blue); flex-shrink: 0; min-width: 24px; }
+    .toc-text-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .toc-text-sub { font-size: 13px; color: var(--body-text); }
+
+    /* TWO-COL INTRO */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .audit-intro-col h3 { margin-bottom: 12px; }
+    .audit-intro-col p { font-size: 15px; color: var(--body-text); line-height: 1.7; }
+
+    /* FINDING CARDS */
+    .url-link { font-size: 13px; color: var(--blue); margin-bottom: 28px; display: block; word-break: break-all; }
+    .findings-label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .finding-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .finding-card { background: var(--light-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; }
+    .finding-card h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .finding-card p { font-size: 14px; color: var(--body-text); line-height: 1.6; }
+
+    /* TRANSITION CARD */
+    .bg-blue h2 { color: var(--white); }
+    .bg-blue p { color: rgba(255,255,255,0.7); }
+    .bg-blue .section-label { color: rgba(255,255,255,0.5); letter-spacing: 2.5px; }
+
+    /* PROBLEM CARDS */
+    .problem-block { margin-bottom: 48px; }
+    .problem-block:last-child { margin-bottom: 0; }
+    .problem-title { font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 14px; letter-spacing: -0.3px; }
+    .problem-body { font-size: 16px; color: var(--body-text); line-height: 1.7; margin-bottom: 24px; }
+    .journey { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
+    .journey-step { display: flex; gap: 16px; align-items: flex-start; position: relative; padding-bottom: 20px; }
+    .journey-step:last-child { padding-bottom: 0; }
+    .journey-step::before { content:''; position:absolute; left:16px; top:36px; bottom:0; width:1px; background: var(--card-border); }
+    .journey-step:last-child::before { display:none; }
+    .journey-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .journey-content h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .journey-content p { font-size: 14px; color: var(--body-text); line-height: 1.5; }
+    .closing-line { font-size: 15px; font-weight: 600; color: var(--dark); padding-left: 16px; border-left: 3px solid var(--orange); line-height: 1.5; }
+    .support-items { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .support-item { background: var(--light-bg); border-radius: 10px; padding: 16px 20px; border: 1px solid var(--card-border); }
+    .support-item h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .support-item p { font-size: 14px; color: var(--body-text); line-height: 1.5; }
+
+    /* STATS */
+    .bg-dark h2 { color: var(--white); }
+    .bg-dark p { color: rgba(255,255,255,0.6); }
+    .bg-dark .section-label { color: var(--cyan); }
+    .stats-intro { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 48px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+    .stat-block { }
+    .stat-num { font-size: clamp(40px,6vw,64px); font-weight: 800; color: var(--cyan); line-height: 1; letter-spacing: -2px; margin-bottom: 8px; }
+    .stat-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .stat-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .stats-closing { font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.8); padding-left: 20px; border-left: 3px solid var(--cyan); line-height: 1.6; }
+
+    /* LEAD MAGNETS */
+    .magnets-intro { font-size: 16px; color: var(--body-text); margin-bottom: 32px; }
+    .magnet-cards { display: flex; flex-direction: column; gap: 16px; }
+    .magnet-card { background: var(--light-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; display: flex; gap: 16px; }
+    .magnet-card.featured { background: var(--blue-light); border-color: var(--blue); }
+    .magnet-num { width: 36px; height: 36px; border-radius: 8px; background: var(--body-text); color: var(--white); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .magnet-card.featured .magnet-num { background: var(--orange); }
+    .magnet-text h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.4; }
+    .magnet-text p { font-size: 14px; color: var(--body-text); line-height: 1.6; }
+    .featured-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); background: rgba(246,112,85,0.1); border-radius: 4px; padding: 3px 8px; margin-bottom: 8px; }
+
+    /* EXAMPLE PAGE PREVIEW */
+    .example-page-card { border: 1.5px solid var(--card-border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; display: block; text-decoration: none; }
+    .example-page-card:hover { border-color: var(--blue); box-shadow: 0 12px 40px rgba(59,62,247,0.12); transform: translateY(-4px); }
+    .example-page-hero { background: linear-gradient(135deg, #070A11 0%, #0d1a3a 50%, #1a3470 100%); padding: 40px 36px; position: relative; overflow: hidden; }
+    .example-page-hero::before { content:''; position:absolute; top:-30px; right:-30px; width:200px; height:200px; background:radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%); }
+    .ep-label { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+    .ep-headline { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 20px; letter-spacing: -0.3px; }
+    .ep-stats { display: flex; gap: 24px; }
+    .ep-stat { text-align: center; }
+    .ep-stat-num { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .ep-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .example-page-bar { background: var(--light-bg); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .ep-url { font-size: 13px; color: var(--muted); font-family: monospace; }
+    .ep-view { font-size: 13px; font-weight: 600; color: var(--blue); display: flex; align-items: center; gap: 6px; }
+    .example-intro { font-size: 16px; color: var(--body-text); line-height: 1.7; margin-bottom: 12px; }
+    .example-intro strong { color: var(--dark); }
+    .what-changed { font-size: 15px; font-weight: 600; color: var(--dark); margin: 24px 0 12px; }
+    .change-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .change-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--body-text); }
+    .change-list li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--blue); flex-shrink:0; }
+    .funnel-flow { background: var(--light-bg); border-radius: 12px; padding: 20px 24px; border: 1px solid var(--card-border); }
+    .flow-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .flow-old { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .flow-new { font-size: 14px; font-weight: 600; color: var(--blue); }
+
+    /* WHAT ELSE */
+    .build-sections { display: flex; flex-direction: column; gap: 32px; }
+    .build-section h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .build-num { width: 28px; height: 28px; border-radius: 6px; background: var(--blue); color: var(--white); font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .email-sequence { display: flex; flex-direction: column; gap: 10px; }
+    .email-item { display: flex; gap: 12px; align-items: flex-start; background: var(--light-bg); border-radius: 8px; padding: 14px 16px; border: 1px solid var(--card-border); }
+    .email-num { font-size: 12px; font-weight: 700; color: var(--blue); min-width: 56px; flex-shrink:0; }
+    .email-text { font-size: 14px; color: var(--body-text); line-height: 1.5; }
+    .build-bullets { display: flex; flex-direction: column; gap: 8px; }
+    .build-bullet { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--body-text); line-height: 1.5; }
+    .build-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink:0; margin-top: 8px; }
+
+    /* GUARANTEE */
+    .guarantee-box { background: var(--blue-light); border: 1.5px solid var(--card-border); border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+    .guarantee-box p { font-size: 18px; font-weight: 700; color: var(--dark); line-height: 1.5; }
+    .guarantee-steps { display: flex; flex-direction: column; gap: 0; }
+    .g-step { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .g-step:last-child { border-bottom: none; }
+    .g-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .g-step.both .g-circle { background: var(--muted); }
+    .g-step.you .g-circle { background: var(--body-text); }
+    .g-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 3px; }
+    .g-label.both-label { color: var(--muted); }
+    .g-label.you-label { color: var(--body-text); }
+    .g-label.we-label { color: var(--blue); }
+    .g-step-title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .g-step-desc { font-size: 14px; color: var(--body-text); line-height: 1.5; }
+    .guarantee-closing { font-size: 15px; font-weight: 600; color: var(--dark); padding-left: 16px; border-left: 3px solid var(--blue); margin-top: 28px; line-height: 1.5; }
+
+    /* CTA CARDS */
+    .bg-blue h2, .bg-blue .cta-title { color: var(--white); }
+    .cta-options { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+    .cta-option { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cta-divider { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 8px 0; }
+    .cta-email-text { font-size: 18px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+    .cta-email-emoji { font-size: 28px; margin-bottom: 10px; }
+    .btn-calendly { font-size: 16px; font-weight: 700; color: var(--white); background: var(--orange); padding: 16px 36px; border-radius: 8px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-calendly:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .cta-card-title { font-size: clamp(26px,4vw,38px); font-weight: 800; color: var(--white); line-height: 1.15; letter-spacing: -0.5px; text-align: center; margin-bottom: 12px; }
+    .cta-card-sub { font-size: 16px; color: rgba(255,255,255,0.6); text-align: center; line-height: 1.6; }
+
+    /* FAQS */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .faq-item { background: var(--light-bg); border-radius: 12px; padding: 24px; border: 1px solid var(--card-border); }
+    .faq-q { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .faq-a { font-size: 14px; color: var(--body-text); line-height: 1.65; }
+
+    /* ABOUT */
+    .about-card { background: var(--light-bg); border-radius: 12px; padding: 32px; border: 1px solid var(--card-border); display: flex; gap: 24px; align-items: flex-start; }
+    .about-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .about-name { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .about-title { font-size: 14px; color: var(--blue); font-weight: 500; margin-bottom: 8px; }
+    .about-links { display: flex; gap: 16px; margin-bottom: 16px; }
+    .about-links a { font-size: 13px; color: var(--blue); font-weight: 500; }
+    .about-bio { font-size: 14px; color: var(--body-text); line-height: 1.65; }
+
+    /* FOOTER */
+    .footer { background: var(--black); padding: 40px 32px; }
+    .footer-inner { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    .footer-inner img { height: 36px; width: auto; }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .card { padding: 60px 20px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; gap: 28px; }
+      .finding-cards { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-alert { padding: 16px 20px; font-size: 16px; }
+      .nav-logo img { height: 40px; }
+      .about-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="https://leadlinker.io/assets/logo-dark-BUuyMKOS.png" alt="LeadLinker">
+    </div>
+    <button class="nav-cta" onclick="Calendly.initPopupWidget({url:'https://calendly.com/leadlinkerevan/30minute'});return false;">Book a Call</button>
+  </div>
+</nav>
+
+<!-- CARD 1: TITLE + VIDEO (white, pt for nav) -->
+<div class="card bg-white" style="padding-top: 140px;">
+  <div class="card-inner">
+    <div class="section-label">Custom Growth Strategy</div>
+    <h1 style="margin-bottom:32px;">Enbio</h1>
+    <div class="hero-alert">🚨 Do Not Skip The Video Above 🚨</div>
+    <div class="video-placeholder">
+      [ Paste your Loom or video link here ]
+    </div>
+  </div>
+</div>
+
+<!-- CARD 2: INTRO (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <p style="font-size:18px; color:var(--dark); font-weight:500; line-height:1.7;">This document was built specifically for <strong>Enbio</strong>. Every finding, every recommendation, and every example is based on your actual website, your active ads, and your current funnel.</p>
+  </div>
+</div>
+
+<!-- CARD 3: WHAT'S INSIDE (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Overview</div>
+    <h2>What's Inside</h2>
+    <div class="toc-grid">
+      <div class="toc-item"><div class="toc-num">01</div><div><div class="toc-text-title">The Audit</div><div class="toc-text-sub">What we found on your LinkedIn, website, and ads</div></div></div>
+      <div class="toc-item"><div class="toc-num">02</div><div><div class="toc-text-title">The Problems</div><div class="toc-text-sub">What is costing you leads right now</div></div></div>
+      <div class="toc-item"><div class="toc-num">03</div><div><div class="toc-text-title">The Numbers</div><div class="toc-text-sub">What that leak costs every month</div></div></div>
+      <div class="toc-item"><div class="toc-num">04</div><div><div class="toc-text-title">Suggested Lead Magnets</div><div class="toc-text-sub">Specific ideas to capture emails and build your pipeline</div></div></div>
+      <div class="toc-item"><div class="toc-num">05</div><div><div class="toc-text-title">The Example Page</div><div class="toc-text-sub">A rebuilt version of your lead capture page, already live</div></div></div>
+      <div class="toc-item"><div class="toc-num">06</div><div><div class="toc-text-title">What Else We Would Build</div><div class="toc-text-sub">The full funnel behind the page</div></div></div>
+      <div class="toc-item"><div class="toc-num">07</div><div><div class="toc-text-title">Our Offer and Guarantee</div><div class="toc-text-sub">How we guarantee results</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 4: AUDIT INTRO (blue transition) -->
+<div class="card bg-blue">
+  <div class="card-inner">
+    <div class="section-label on-blue">The Audit</div>
+    <h2>Hi William, My Name is Evan</h2>
+    <div class="two-col" style="margin-top:32px;">
+      <div class="audit-intro-col">
+        <h3 style="color:var(--white); margin-bottom:10px;">Who We Are</h3>
+        <p style="color:rgba(255,255,255,0.65);">I am the founder of LeadLinker. We do done-for-you B2B pipeline generation for high-ticket companies. We build and operate complete revenue systems that generate qualified sales conversations, combining outbound prospecting, paid acquisition, content authority, and SEO.</p>
+      </div>
+      <div class="audit-intro-col">
+        <h3 style="color:var(--white); margin-bottom:10px;">How We Found You</h3>
+        <p style="color:rgba(255,255,255,0.65);">I came across Enbio on LinkedIn and your company website. After reviewing your active Google Ads campaigns and your current lead capture infrastructure, I found a few things worth sharing with you directly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 5: LINKEDIN (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Step 1</div>
+    <h2>Your LinkedIn</h2>
+    <a class="url-link" href="https://www.linkedin.com/in/william-kubofcik-83b07720/" target="_blank">linkedin.com/in/william-kubofcik-83b07720/</a>
+    <div class="findings-label">What I found:</div>
+    <div class="finding-cards">
+      <div class="finding-card">
+        <h4>Strong Industry Pedigree</h4>
+        <p>Your career spans W&H Group, KaVo Kerr, and Kerr Corporation, three of the most respected names in dental and medical device distribution. That background carries real weight with the buyers you are targeting in North America.</p>
+      </div>
+      <div class="finding-card">
+        <h4>CEO Announcement Momentum</h4>
+        <p>Enbio Group AG recently announced your appointment as CEO North America on LinkedIn, which generated visible engagement. That window to build authority content while attention is high is still open.</p>
+      </div>
+      <div class="finding-card">
+        <h4>Underutilized Personal Platform</h4>
+        <p>Your profile has the credentials and story to drive serious B2B interest in the US market, but there is no consistent thought leadership content being published to build that pipeline over time.</p>
+      </div>
+      <div class="finding-card">
+        <h4>Untapped Distributor Network Signal</h4>
+        <p>With your history in the medical device channel, your connections likely include dozens of qualified distributors and dental supply reps who would consider adding Enbio to their catalog if they were nurtured correctly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 6: WEBSITE (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <div class="section-label">Step 2</div>
+    <h2>Your Website</h2>
+    <a class="url-link" href="https://www.enbio.com/en-us/" target="_blank">enbio.com/en-us/</a>
+    <div class="findings-label">What is working:</div>
+    <div class="finding-cards">
+      <div class="finding-card">
+        <h4>Clear Product Differentiation</h4>
+        <p>The site leads with the core promise: the world's fastest Class B autoclave. The 7-minute emergency cycle and 15-minute full wrapped cycle are strong, specific claims that immediately separate Enbio from STATIM, Midmark, and Tuttnauer.</p>
+      </div>
+      <div class="finding-card">
+        <h4>Swiss Engineering Positioning</h4>
+        <p>The "Designed in Switzerland" badge and consistent premium framing give the product credibility in a market where buyers are skeptical of low-cost alternatives. That positioning supports a premium price point.</p>
+      </div>
+      <div class="finding-card">
+        <h4>B2B Partnership Page Exists</h4>
+        <p>The site already has a dedicated B2B Partnership section, which signals that distributor and dealer growth is a priority. The infrastructure intent is there.</p>
+      </div>
+      <div class="finding-card">
+        <h4>Proven Global Scale Proof Points</h4>
+        <p>70,000 plus units sold and 60,000 plus active users worldwide are compelling credibility numbers. These are the kind of stats that convert a fence-sitting buyer or distributor prospect.</p>
+      </div>
+      <div class="finding-card" style="grid-column: span 2;">
+        <h4>Free Academy Resource</h4>
+        <p>The Enbio Academy sterilization course demonstrates educational intent and builds authority. That kind of content asset is the foundation of a real lead gen funnel and shows the company understands value-first marketing.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 7: ADS + TECH (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Step 3</div>
+    <h2>Your Ads and Tech Stack</h2>
+    <a class="url-link" href="https://adstransparency.google.com/?domain=enbio.com&region=anywhere" target="_blank">adstransparency.google.com - enbio.com</a>
+    <div class="findings-label">What I found:</div>
+    <div class="finding-cards">
+      <div class="finding-card">
+        <h4>Active Google Ads Confirmed</h4>
+        <p>5 active ads running for enbio.com, placed through both Enbio Corp. directly and Integrated Media Services. Search ads drive to lp.enbio.com/enbio_s. Display ads push a "Test Drive Free" offer with a $150 manufacturer rebate.</p>
+      </div>
+      <div class="finding-card">
+        <h4>No Tracking Pixels Detected</h4>
+        <p>No Facebook Pixel, Google Analytics tag, Google Tag Manager, LinkedIn Insight Tag, or any other tracking script was found in the page source. Conversion data from paid campaigns is likely incomplete or unmeasured.</p>
+      </div>
+      <div class="finding-card">
+        <h4>No Email Platform Detected</h4>
+        <p>No email marketing platform scripts were found in the page source. From the frontend, there is no visible lead nurture infrastructure connected to the site.</p>
+      </div>
+      <div class="finding-card">
+        <h4>No Lead Gate on Paid Landing Page</h4>
+        <p>The Google Ads destination (lp.enbio.com/enbio_s) drives paid traffic to a product page with no email capture. Visitors who do not purchase immediately leave with nothing captured and no follow-up possible.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 8: TRANSITION (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner" style="text-align:center;">
+    <div class="section-label" style="text-align:center; display:block;">Audit Complete</div>
+    <h2>The Problems</h2>
+    <p style="font-size:17px; color:var(--body-text); max-width:560px; margin:0 auto; line-height:1.7;">Now that we know what is there, here is what those findings reveal about what is costing you leads right now.</p>
+  </div>
+</div>
+
+<!-- CARD 9: PROBLEM 1 (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Problem 01</div>
+    <div class="problem-title">You Are Paying For Traffic That Disappears</div>
+    <p class="problem-body">You are running active Google Ads through both Enbio Corp. and a media agency, driving traffic to a dedicated landing page at lp.enbio.com. But there is no email gate on that page. Visitors who are not ready to buy immediately click away, and there is no mechanism to capture them, follow up, or bring them back.</p>
+    <p style="font-size:14px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px;">Here is what the buyer journey looks like today:</p>
+    <div class="journey">
+      <div class="journey-step"><div class="journey-circle">1</div><div class="journey-content"><h4>Prospect Searches</h4><p>A dental office manager or distributor rep searches for "Class B autoclave" or "fast dental sterilizer" and clicks your ad.</p></div></div>
+      <div class="journey-step"><div class="journey-circle">2</div><div class="journey-content"><h4>Lands On Product Page</h4><p>They arrive at lp.enbio.com and see the Enbio S. They are interested but not ready to commit $3,898 on a first visit.</p></div></div>
+      <div class="journey-step"><div class="journey-circle">3</div><div class="journey-content"><h4>No Capture, No Follow-Up</h4><p>There is no lead magnet, no email offer, no reason to give their contact information. They read, maybe bookmark, and leave.</p></div></div>
+      <div class="journey-step"><div class="journey-circle">4</div><div class="journey-content"><h4>Gone Forever</h4><p>They move on to a competitor who does have a nurture sequence. Your ad spend generated awareness for someone else's sale.</p></div></div>
+    </div>
+    <div class="closing-line">Every day your ads run without an email gate, you are renting attention you could be owning.</div>
+  </div>
+</div>
+
+<!-- CARD 10: PROBLEM 2 (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <div class="section-label">Problem 02</div>
+    <div class="problem-title">Competitors Own The Conversation You Should Be Leading</div>
+    <p class="problem-body">William has 20 plus years of medical device expertise and is running North American operations for a genuinely superior product. But in the US market, Enbio is nearly invisible in organic search and content authority. STATIM, Midmark, and Tuttnauer have years of comparison guides, buyer checklists, and SEO content that intercept your prospects before they ever find Enbio.</p>
+    <div class="support-items">
+      <div class="support-item"><h4>No Comparison Content</h4><p>Searches like "Class B vs Class N autoclave," "best dental sterilizer for small practice," and "STATIM alternative" return competitors. Enbio should own these searches.</p></div>
+      <div class="support-item"><h4>No Thought Leadership from William</h4><p>A CEO with your background at W&H Group and KaVo Kerr publishing weekly content about sterilization compliance, infection control trends, or equipment ROI would generate serious inbound authority. That content does not exist yet.</p></div>
+      <div class="support-item"><h4>No YouTube or Video Presence</h4><p>No dedicated Enbio channel was found. Video reviews and product comparisons drive a significant share of dental equipment purchase decisions, and the space is wide open for Enbio to claim.</p></div>
+    </div>
+    <div class="closing-line">The product wins on spec. The content strategy needs to match.</div>
+  </div>
+</div>
+
+<!-- CARD 11: PROBLEM 3 (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Problem 03</div>
+    <div class="problem-title">The B2B Dealer Pipeline Has No Automated Entry Point</div>
+    <a class="url-link" href="https://www.enbio.com/en-us/b2b-partnership/" target="_blank">enbio.com/en-us/b2b-partnership/</a>
+    <p class="problem-body">Enbio has a B2B Partnership page, which means distributor and dealer recruitment is a stated priority. But the page has no lead magnet, no download, and no automated follow-up. A distributor rep who visits that page and does not immediately fill out a contact form is lost, the same way a clinic buyer is lost on the product page.</p>
+    <div class="support-items">
+      <div class="support-item"><h4>What Should Be There</h4><p>A dedicated dealer or distributor lead magnet ("The Enbio Dealer Opportunity Package"), a short qualification form to request it, and an automated email sequence that qualifies the lead and books a call before a sales rep ever gets involved.</p></div>
+    </div>
+    <div class="closing-line">Without this, every potential distributor relationship depends entirely on manual outreach or cold luck. The B2B pipeline has no self-service entry point.</div>
+  </div>
+</div>
+
+<!-- CARD 12: NUMBERS (dark) -->
+<div class="card bg-dark">
+  <div class="card-inner">
+    <div class="section-label on-dark">The Numbers</div>
+    <h2 style="color:var(--white); margin-bottom:16px;">What This Costs Every Month</h2>
+    <p class="stats-intro">At Enbio deal sizes of $3,898 per unit direct and $15,000 to $100,000 plus for distributor volume orders, even small improvements in lead capture materially increase revenue. All assumptions based on conservative industry benchmarks.</p>
+    <div class="stats-grid">
+      <div class="stat-block">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Paid Traffic Lost Monthly</div>
+        <div class="stat-desc">Based on no email gate on lp.enbio.com. For every 100 visitors your ads bring in, roughly 95 leave without any contact information captured.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">$3,898</div>
+        <div class="stat-label">Revenue Per Recovered Unit</div>
+        <div class="stat-desc">A single additional unit sale per month more than covers the cost of a complete funnel build. Distributor volume orders multiply this significantly.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">6x</div>
+        <div class="stat-label">Enbio's Size Advantage</div>
+        <div class="stat-desc">Up to 6 times smaller and 3 times lighter than typical Class B competitors. That is a conversion argument almost no prospect knows because the content infrastructure to tell that story does not yet exist.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">70K+</div>
+        <div class="stat-label">Global Units Sold</div>
+        <div class="stat-desc">Enbio has proven global demand. The North American market is the growth frontier, and right now there is no lead magnet, no nurture sequence, and no authority content working to capture it.</div>
+      </div>
+    </div>
+    <div class="stats-closing">One recovered distributor relationship per quarter more than pays for an entire funnel build.</div>
+  </div>
+</div>
+
+<!-- CARD 13: LEAD MAGNETS (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">Suggested Lead Magnets</div>
+    <h2>Five Ideas for Enbio</h2>
+    <p class="magnets-intro">Based on what Enbio already has or could easily create:</p>
+    <div class="magnet-cards">
+      <div class="magnet-card featured">
+        <div class="magnet-num">1</div>
+        <div class="magnet-text">
+          <div class="featured-badge">Example Page Built Around This</div>
+          <h4>"The Class B Autoclave Upgrade Guide: 7 Things US Dental and Medical Practices Need to Know Before Buying"</h4>
+          <p>A practical PDF guide targeting dental office managers and practice owners evaluating a sterilization equipment upgrade. It positions Enbio's speed, size, and compliance advantages against legacy equipment, educates the buyer before they shop, and captures the email of a highly qualified prospect at the top of their decision cycle. This is the lead magnet the example page below is built around.</p>
+        </div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-num">2</div>
+        <div class="magnet-text">
+          <h4>"The Sterilization Time Savings Calculator: See How Much Your Practice Could Save by Switching to Class B"</h4>
+          <p>An interactive or PDF calculator showing a dental practice exactly how many hours per week and dollars per year they are losing with a slower autoclave. High perceived value and a strong reason to share contact information.</p>
+        </div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-num">3</div>
+        <div class="magnet-text">
+          <h4>"The Enbio Dealer Opportunity Package: North American Distribution Program Overview"</h4>
+          <p>A gated PDF designed specifically for distributor and dealer prospects. Covers the product line, margin structure, support resources, and the North American growth story. Gives the B2B Partnership page a real conversion mechanism.</p>
+        </div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-num">4</div>
+        <div class="magnet-text">
+          <h4>"Sterilization Compliance Checklist for US Dental Offices: Are You Meeting CDC and OSHA Standards?"</h4>
+          <p>A downloadable checklist that helps office managers audit their current protocols against CDC and OSHA requirements. Useful, shareable, and positions Enbio as the authority on compliance-grade sterilization.</p>
+        </div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-num">5</div>
+        <div class="magnet-text">
+          <h4>"Class B vs Class N vs Class S: The Plain-English Breakdown for Dental Practice Owners"</h4>
+          <p>A short educational guide that explains the three autoclave classes in non-technical language, helping practice owners understand why Class B matters and why Enbio is the right upgrade path.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 14: EXAMPLE PAGE (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <div class="section-label">The Example Page</div>
+    <h2>We Did Not Just Find The Problem</h2>
+    <p class="example-intro">We built the solution. Here is a rebuilt version of Enbio's North American lead capture experience as a dedicated landing page for Lead Magnet 1: <strong>"The Class B Autoclave Upgrade Guide."</strong></p>
+
+    <a class="example-page-card" href="https://danigdecelis.github.io/enbio-funnel/" target="_blank">
+      <div class="example-page-hero">
+        <div class="ep-label">Free Resource for US Dental Practices</div>
+        <div class="ep-headline">Stop Losing Chair Time to Slow Sterilization</div>
+        <div class="ep-stats">
+          <div class="ep-stat"><div class="ep-stat-num">70,000+</div><div class="ep-stat-label">Units sold globally</div></div>
+          <div class="ep-stat"><div class="ep-stat-num">7 min</div><div class="ep-stat-label">Emergency cycle</div></div>
+          <div class="ep-stat"><div class="ep-stat-num">Class B</div><div class="ep-stat-label">Medical-grade</div></div>
+        </div>
+      </div>
+      <div class="example-page-bar">
+        <span class="ep-url">danigdecelis.github.io/enbio-funnel/</span>
+        <span class="ep-view">View Live Page &#8594;</span>
+      </div>
+    </a>
+
+    <div class="what-changed">What changed:</div>
+    <ul class="change-list">
+      <li>Same Enbio branding and visual identity</li>
+      <li>Same core offer: Class B autoclave excellence</li>
+      <li>Updated offer framing around the buyer's pain</li>
+      <li>Clear email gate before the content</li>
+      <li>CTA button that converts visitors into leads</li>
+    </ul>
+    <div class="funnel-flow">
+      <div class="flow-label">Before vs After</div>
+      <div class="flow-old">Before: Traffic to product page with no email capture and no follow-up</div>
+      <div class="flow-new">After: Traffic to Upgrade Guide page to Email Capture to 6-email Nurture to Demo Request or Purchase</div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 15: WHAT ELSE (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">What Else We Would Build</div>
+    <h2>The Full System Behind the Page</h2>
+    <div class="build-sections">
+      <div class="build-section">
+        <h3><div class="build-num">1</div> Email Nurture Sequence, 6 Emails Over 60 Days</h3>
+        <div class="email-sequence">
+          <div class="email-item"><div class="email-num">Email 1</div><div class="email-text">Deliver the Class B Autoclave Upgrade Guide with a short personal note from William introducing Enbio's North American mission.</div></div>
+          <div class="email-item"><div class="email-num">Email 2</div><div class="email-text">"Why 70,000 practices worldwide switched to Class B" - education email using Enbio's global proof points and speed benchmarks against STATIM and Midmark.</div></div>
+          <div class="email-item"><div class="email-num">Email 3</div><div class="email-text">Case study or proof point email featuring a real dental or medical practice that upgraded to Enbio S, highlighting time savings and workflow improvement.</div></div>
+          <div class="email-item"><div class="email-num">Email 4</div><div class="email-text">Overcome the top objection: "Is $3,898 worth it?" ROI breakdown showing payback period based on chair time recovered and cycle time reduction.</div></div>
+          <div class="email-item"><div class="email-num">Email 5</div><div class="email-text">Soft CTA: "Ready to see it in action? Here is how to request a free test drive with no obligation to buy."</div></div>
+          <div class="email-item"><div class="email-num">Email 6</div><div class="email-text">Final follow-up: "Still evaluating? Here is what other practice owners in your position asked before they switched."</div></div>
+        </div>
+      </div>
+      <div class="build-section">
+        <h3><div class="build-num">2</div> Google Ads Landing Page Optimization</h3>
+        <div class="build-bullets">
+          <div class="build-bullet"><div class="build-dot"></div>Replace the current product page destination with the email-gated lead magnet page</div>
+          <div class="build-bullet"><div class="build-dot"></div>Add Facebook Pixel and Google Analytics so conversion data is actually tracked</div>
+          <div class="build-bullet"><div class="build-dot"></div>A/B test headline variants using Enbio's strongest proof points</div>
+          <div class="build-bullet"><div class="build-dot"></div>Add retargeting pixel to recapture the 95% who clicked but did not convert</div>
+        </div>
+      </div>
+      <div class="build-section">
+        <h3><div class="build-num">3</div> B2B Dealer Recruitment Funnel</h3>
+        <div class="build-bullets">
+          <div class="build-bullet"><div class="build-dot"></div>Dedicated landing page for the Enbio Dealer Opportunity Package lead magnet</div>
+          <div class="build-bullet"><div class="build-dot"></div>Short qualification form (territory, current autoclave brand, distribution volume)</div>
+          <div class="build-bullet"><div class="build-dot"></div>Automated 4-email sequence that warms the distributor lead before a sales call</div>
+          <div class="build-bullet"><div class="build-dot"></div>Direct calendar booking link for William or a North America sales rep</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 16: GUARANTEE (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <div class="section-label">Our Special Offer and Guarantee</div>
+    <h2>How It Works</h2>
+    <div class="guarantee-box">
+      <p>We will have your full system live within 30 days and generating qualified pipeline within 90 days. If we do not, we keep working at no charge until we do.</p>
+    </div>
+    <div class="guarantee-steps">
+      <div class="g-step both">
+        <div class="g-circle">1</div>
+        <div>
+          <div class="g-label both-label">Both</div>
+          <div class="g-step-title">Hop On A Call</div>
+          <div class="g-step-desc">We plan the full funnel together and confirm the target audience, offer framing, and email sequence. Kickoff within 7 to 10 business days.</div>
+        </div>
+      </div>
+      <div class="g-step you">
+        <div class="g-circle">2</div>
+        <div>
+          <div class="g-label you-label">You</div>
+          <div class="g-step-title">Share Access</div>
+          <div class="g-step-desc">Website backend (WordPress), email platform (we set one up if needed), and brand assets.</div>
+        </div>
+      </div>
+      <div class="g-step">
+        <div class="g-circle">3</div>
+        <div>
+          <div class="g-label we-label">We Do-For-You</div>
+          <div class="g-step-title">Build and Deploy the Lead Magnet Landing Page</div>
+          <div class="g-step-desc">Already built. Live at danigdecelis.github.io/enbio-funnel/</div>
+        </div>
+      </div>
+      <div class="g-step">
+        <div class="g-circle">4</div>
+        <div>
+          <div class="g-label we-label">We Do-For-You</div>
+          <div class="g-step-title">Write and Load The Nurture Sequence</div>
+          <div class="g-step-desc">6 emails written, designed, and loaded into your email platform, ready to fire automatically on signup.</div>
+        </div>
+      </div>
+      <div class="g-step">
+        <div class="g-circle">5</div>
+        <div>
+          <div class="g-label we-label">We Do-For-You</div>
+          <div class="g-step-title">Install Tracking and Analytics</div>
+          <div class="g-step-desc">Facebook Pixel, Google Analytics, and conversion tracking installed so every ad dollar is measured and every lead source is known.</div>
+        </div>
+      </div>
+      <div class="g-step">
+        <div class="g-circle">6</div>
+        <div>
+          <div class="g-label we-label">We Do-For-You</div>
+          <div class="g-step-title">Set Up the B2B Dealer Capture Page</div>
+          <div class="g-step-desc">Dealer-specific lead magnet page, qualification form, and 4-email distributor nurture sequence deployed and live.</div>
+        </div>
+      </div>
+      <div class="g-step">
+        <div class="g-circle">7</div>
+        <div>
+          <div class="g-label we-label">We Do-For-You</div>
+          <div class="g-step-title">Deliver Everything Ready To Launch</div>
+          <div class="g-step-desc">Zero extra work on your end. We hand over a fully operational lead gen system with reporting set up.</div>
+        </div>
+      </div>
+    </div>
+    <div class="guarantee-closing">If the system is not live within 30 days and generating qualified pipeline within 90 days, we keep working at no charge until it is.</div>
+  </div>
+</div>
+
+<!-- CARD 17: CTA (blue) -->
+<div class="card bg-blue">
+  <div class="card-inner" style="text-align:center;">
+    <div class="section-label on-blue">Ready To Move Forward?</div>
+    <div class="cta-card-title">Let's Get Started</div>
+    <div class="cta-card-sub">Two ways to connect. Pick whichever works best for you.</div>
+    <div class="cta-options" style="margin-top:40px;">
+      <div class="cta-option">
+        <div class="cta-email-emoji">📧</div>
+        <div class="cta-email-text">Just reply to the message I sent you and we will get the conversation started right away.</div>
+      </div>
+      <div class="cta-divider">OR</div>
+      <div class="cta-option">
+        <button class="btn-calendly" onclick="Calendly.initPopupWidget({url:'https://calendly.com/leadlinkerevan/30minute'});return false;">📅 Book a Call</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 18: FAQS (white) -->
+<div class="card bg-white">
+  <div class="card-inner">
+    <div class="section-label">FAQs</div>
+    <h2>Common Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Is this done for you?</div><div class="faq-a">Yes. We handle everything from build to launch. You review, approve, and we go live.</div></div>
+      <div class="faq-item"><div class="faq-q">What does the full engagement include?</div><div class="faq-a">The lead magnet landing page (already built and live), a 6-email nurture sequence, Google Ads landing page optimization with pixel installation, a B2B dealer recruitment page with its own 4-email sequence, and full analytics tracking across the funnel.</div></div>
+      <div class="faq-item"><div class="faq-q">How long does it take to get started?</div><div class="faq-a">Kickoff within 7 to 10 business days of our first call.</div></div>
+      <div class="faq-item"><div class="faq-q">What do you need from us?</div><div class="faq-a">Access to your WordPress backend, brand assets, and your current Google Ads account for tracking setup.</div></div>
+      <div class="faq-item"><div class="faq-q">How much does this cost?</div><div class="faq-a">We discuss investment on the call. The example page is already built and yours to keep regardless.</div></div>
+      <div class="faq-item"><div class="faq-q">What is the guarantee?</div><div class="faq-a">We will have your full system live within 30 days and generating qualified pipeline within 90 days. If we do not, we keep working at no charge until we do.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 19: ABOUT (light-bg) -->
+<div class="card bg-light">
+  <div class="card-inner">
+    <div class="section-label">About</div>
+    <h2 style="margin-bottom:32px;">About Evan</h2>
+    <div class="about-card">
+      <img class="about-photo" src="https://leadlinker.io/assets/evan-escauriza-CaqATy2y.jpg" alt="Evan Escauriza">
+      <div>
+        <div class="about-name">Evan Escauriza</div>
+        <div class="about-title">Founder, LeadLinker</div>
+        <div class="about-links">
+          <a href="mailto:evan@leadlinker.io">evan@leadlinker.io</a>
+          <a href="https://leadlinker.io" target="_blank">leadlinker.io</a>
+        </div>
+        <p class="about-bio">Done-For-You B2B Pipeline Generation. We build and operate complete revenue systems that generate qualified sales conversations for high-ticket companies by combining outbound prospecting, paid acquisition, content authority, and SEO.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 20: FINAL CTA (blue) -->
+<div class="card bg-blue">
+  <div class="card-inner" style="text-align:center;">
+    <div class="section-label on-blue">Let's Get Started</div>
+    <div class="cta-card-title">Ready to build your pipeline?</div>
+    <div class="cta-card-sub">The example page is already live. The system is ready to build. Let's talk.</div>
+    <div class="cta-options" style="margin-top:40px;">
+      <div class="cta-option">
+        <div class="cta-email-emoji">📧</div>
+        <div class="cta-email-text">Just reply to the message I sent you and we will get the conversation started right away.</div>
+      </div>
+      <div class="cta-divider">OR</div>
+      <div class="cta-option">
+        <button class="btn-calendly" onclick="Calendly.initPopupWidget({url:'https://calendly.com/leadlinkerevan/30minute'});return false;">📅 Book a Call</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <img src="https://leadlinker.io/assets/logo-light-Lz6UO-FI.png" alt="LeadLinker">
+    <div class="footer-copy">2026 LeadLinker. All rights reserved.</div>
+  </div>
+</div>
+
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
